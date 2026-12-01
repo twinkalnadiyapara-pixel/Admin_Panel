@@ -1,0 +1,152 @@
+{% extends 'Admin/Base_Admin.html' %}
+{% load static %}
+
+{% block title %}Add Sub User{% endblock %}
+{% block page_heading %}Add Sub User{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'Admin/css/admin_style.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+
+<div class="subuser-insert-page">
+
+    <div class="subuser-form-card">
+
+        <div class="subuser-form-header">
+
+            <div class="subuser-header-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <div>
+                <h3>Add New Sub User</h3>
+                <p>Enter the details below to create a new sub user account.</p>
+            </div>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="subuser-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'subuser_insert' %}">
+            {% csrf_token %}
+
+            <div class="subuser-form-grid">
+
+                <div class="subuser-form-group">
+                    <label>First Name <span>*</span></label>
+                    <input type="text" name="first_name"
+                           placeholder="Enter first name" required>
+                </div>
+
+                <div class="subuser-form-group">
+                    <label>Last Name <span>*</span></label>
+                    <input type="text" name="last_name"
+                           placeholder="Enter last name" required>
+                </div>
+
+                <div class="subuser-form-group">
+                    <label>Username <span>*</span></label>
+                    <input type="text" name="username"
+                           placeholder="Enter username" required>
+                </div>
+
+                <div class="subuser-form-group">
+                    <label>Email Address <span>*</span></label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="subuser-form-group full-width">
+                    <label>Password <span>*</span></label>
+
+                    <div class="subuser-password-field">
+                        <input type="password"
+                               name="password"
+                               id="subuser_password"
+                               placeholder="Enter password"
+                               required>
+
+                        <button type="button"
+                                onclick="toggleSubUserPassword()">
+                            <i class="fa-solid fa-eye"
+                               id="password_eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label>Assign Permissions</label>
+
+                    <div class="permission-list">
+
+                        {% for permission in available_permissions %}
+
+                            <label class="permission-item">
+
+                                <input
+                                    type="checkbox"
+                                    name="permissions"
+                                    value="{{ permission.id }}"
+                                >
+
+                                <span>{{ permission.name }}</span>
+
+                            </label>
+
+                        {% empty %}
+
+                            <p>No permissions assigned to your account.</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+            <div class="subuser-form-actions">
+
+                <button type="submit" class="subuser-save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Add Sub User
+                </button>
+
+                <a href="{% url 'admin' %}" class="subuser-cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function toggleSubUserPassword() {
+
+    const password = document.getElementById("subuser_password");
+    const eye = document.getElementById("password_eye");
+
+    if (password.type === "password") {
+        password.type = "text";
+        eye.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+        password.type = "password";
+        eye.classList.replace("fa-eye-slash", "fa-eye");
+    }
+}
+</script>
+
+{% endblock %}

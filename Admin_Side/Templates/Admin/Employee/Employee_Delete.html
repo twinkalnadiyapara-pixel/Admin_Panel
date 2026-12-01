@@ -1,0 +1,124 @@
+
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Delete Employee{% endblock %}
+{% block page_heading %}Delete Employee{% endblock %}
+
+{% block content %}
+
+<div class="content-card delete-box">
+
+    <div class="delete-icon">
+        <i class="fa-solid fa-trash"></i>
+    </div>
+
+    <h3>Delete Employee</h3>
+
+    <p>Select an employee email to view and delete employee details.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="form-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Select Employee Email -->
+    <form method="GET" action="{% url 'employee_delete' %}">
+
+        <div class="form-group full-width">
+
+            <label>Select Employee Email</label>
+
+            <select name="email"
+                    onchange="this.form.submit()"
+                    required>
+
+                <option value="">Select Employee Email</option>
+
+                {% for item in Employee_Data %}
+
+                    <option value="{{ item.email }}"
+                        {% if employee and employee.email == item.email %}
+                            selected
+                        {% endif %}>
+
+                        {{ item.email }} - {{ item.first_name }} {{ item.last_name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </form>
+
+
+    <!-- Selected Employee Details -->
+    {% if employee %}
+
+        <div class="employee-delete-details"
+             style="background:#F7F7FB;padding:20px;border-radius:10px;margin:25px 0;">
+
+            <h3 style="font-size:17px;">
+                {{ employee.first_name }} {{ employee.last_name }}
+            </h3>
+
+            <p><strong>Email:</strong> {{ employee.email }}</p>
+
+            <p><strong>Phone:</strong> {{ employee.phone }}</p>
+
+            <p><strong>Department:</strong> {{ employee.department.department_name }}</p>
+
+            <p><strong>Designation:</strong> {{ employee.designation }}</p>
+
+            <p><strong>Status:</strong>
+                {% if employee.is_active %}
+                    Active
+                {% else %}
+                    Inactive
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="delete-warning">
+            <strong>Warning!</strong>
+            <p>This action permanently deletes the selected employee.</p>
+        </div>
+
+        <!-- Delete Form -->
+        <form method="POST"
+              action="{% url 'employee_delete' %}"
+              onsubmit="return confirm('Are you sure you want to delete this employee?');">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="email"
+                   value="{{ employee.email }}">
+
+            <div class="form-actions" style="justify-content:center;">
+
+                <a href="{% url 'employee_delete' %}"
+                   class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+
+                    <i class="fa-solid fa-trash"></i>
+                    Yes, Delete
+
+                </button>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

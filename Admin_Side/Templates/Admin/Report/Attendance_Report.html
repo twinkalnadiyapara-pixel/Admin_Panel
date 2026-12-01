@@ -1,0 +1,164 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Attendance Report{% endblock %}
+
+{% block content %}
+
+<div class="attendance-report-page">
+
+    <!-- Header -->
+    <div class="attendance-report-header">
+        <div>
+            <h2>Attendance Report</h2>
+            <p>View employee attendance information and records.</p>
+        </div>
+
+        <button class="attendance-report-print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Print Report
+        </button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="attendance-report-summary">
+
+        <div class="attendance-report-card">
+            <div class="attendance-report-icon total">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div>
+                <p>Total Records</p>
+                <h3>{{ total_count }}</h3>
+            </div>
+        </div>
+
+        <div class="attendance-report-card">
+            <div class="attendance-report-icon present">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+                <p>Present</p>
+                <h3>{{ present_count }}</h3>
+            </div>
+        </div>
+
+        <div class="attendance-report-card">
+            <div class="attendance-report-icon absent">
+                <i class="fa-solid fa-user-xmark"></i>
+            </div>
+            <div>
+                <p>Absent</p>
+                <h3>{{ absent_count }}</h3>
+            </div>
+        </div>
+
+        <div class="attendance-report-card">
+            <div class="attendance-report-icon leave">
+                <i class="fa-solid fa-person-walking-arrow-right"></i>
+            </div>
+            <div>
+                <p>Leave</p>
+                <h3>{{ leave_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="attendance-report-table-card">
+
+        <div class="attendance-report-table-header">
+            <div>
+                <h3>Attendance Details</h3>
+                <p>Complete employee attendance records</p>
+            </div>
+
+            <span class="attendance-report-total">
+                Total Records: {{ attendance_report|length  }}
+            </span>
+        </div>
+
+        <div class="attendance-report-table-wrapper">
+
+            <table class="attendance-report-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for attendance in attendance_report %}
+
+                    <tr>
+                        <td>{{ attendance.id }}</td>
+
+                        <td class="attendance-report-name">
+                            {{ attendance.employee.first_name }}
+                            {{ attendance.employee.last_name }}
+                        </td>
+
+                        <td>
+                            {{ attendance.employee.department.department_name }}
+                        </td>
+
+                        <td>{{ attendance.date|date:"d-m-Y" }}</td>
+
+                        <td>{{ attendance.check_in|default:"-" }}</td>
+
+                        <td>{{ attendance.check_out|default:"-" }}</td>
+
+                        <td>
+                            {% if attendance.status == 'Present' %}
+                                <span class="attendance-report-status present-status">
+                                    Present
+                                </span>
+                            {% elif attendance.status == 'Absent' %}
+                                <span class="attendance-report-status absent-status">
+                                    Absent
+                                </span>
+                            {% elif attendance.status == 'Leave' %}
+                                <span class="attendance-report-status leave-status">
+                                    Leave
+                                </span>
+                            {% else %}
+                                <span class="attendance-report-status other-status">
+                                    {{ attendance.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ attendance.notes|default:"-" }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="attendance-report-empty">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                            <p>No Attendance Records Found</p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

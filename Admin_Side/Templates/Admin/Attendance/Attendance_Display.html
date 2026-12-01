@@ -1,0 +1,107 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Attendance Management{% endblock %}
+{% block page_heading %}Attendance Management{% endblock %}
+
+{% block content %}
+
+<div class="attendance-page">
+
+    <div class="attendance-header">
+        <div>
+            <h2>Attendance Records</h2>
+            <p>Manage employee attendance records.</p>
+        </div>
+
+        <a href="{% url 'attendance_insert' %}" class="attendance-add-btn">
+            <i class="fa-solid fa-plus"></i> Add Attendance
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="attendance-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="attendance-table-card">
+
+        <div class="attendance-table-title">
+            <h3>All Attendance</h3>
+            <span>Total Records: {{ attendance_list|length }}</span>
+        </div>
+
+        <div class="attendance-table-wrapper">
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for attendance in attendance_list %}
+                    <tr>
+                        <td>{{ attendance.id }}</td>
+
+                        <td>
+                            {{ attendance.employee.first_name }}
+                            {{ attendance.employee.last_name }}
+                        </td>
+
+                        <td>{{ attendance.date|date:"d-m-Y" }}</td>
+                        <td>{{ attendance.check_in|time:"h:i A" }}</td>
+                        <td>{{ attendance.check_out|time:"h:i A" }}</td>
+
+                        <td>
+                            <span class="attendance-status
+                                {% if attendance.status == 'Present' %}status-present
+                                {% elif attendance.status == 'Absent' %}status-absent
+                                {% else %}status-leave{% endif %}">
+                                {{ attendance.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ attendance.notes|default:"-" }}</td>
+
+                        <td>
+                            <div class="attendance-actions">
+
+                                <a href="{% url 'attendance_update'%}"
+                                   class="attendance-edit-btn" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+
+                                <a href="{% url 'attendance_delete'%}"
+                                   class="attendance-delete-btn" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="attendance-empty">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                            <p>No attendance records found.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

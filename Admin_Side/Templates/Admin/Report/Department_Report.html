@@ -1,0 +1,139 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Department Report{% endblock %}
+
+{% block content %}
+
+<div class="department-report-page">
+
+    <!-- Header -->
+    <div class="department-report-header">
+        <div>
+            <h2>Department Report</h2>
+            <p>View all department information and details.</p>
+        </div>
+
+        <button class="department-report-print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Print Report
+        </button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="department-report-summary">
+
+        <div class="department-report-card">
+            <div class="department-report-icon total">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <div>
+                <p>Total Departments</p>
+                <h3>{{ department_report|length }}</h3>
+            </div>
+        </div>
+
+        <div class="department-report-card">
+            <div class="department-report-icon active">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <p>Active Departments</p>
+                <h3>{{ active_count }}</h3>
+            </div>
+        </div>
+
+        <div class="department-report-card">
+            <div class="department-report-icon inactive">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <div>
+                <p>Inactive Departments</p>
+                <h3>{{ inactive_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Department Table -->
+    <div class="department-report-table-card">
+
+        <div class="department-report-table-header">
+            <div>
+                <h3>Department Details</h3>
+                <p>Complete department records</p>
+            </div>
+
+            <span class="department-report-total">
+                Total Records: {{ department_report|length }}
+            </span>
+        </div>
+
+        <div class="department-report-table-wrapper">
+
+            <table class="department-report-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Department Code</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for department in department_report %}
+
+                    <tr>
+                        <td>{{ department.id }}</td>
+
+                        <td class="department-report-name">
+                            {{ department.department_name }}
+                        </td>
+
+                        <td>{{ department.department_code }}</td>
+
+                        <td>
+                            {{ department.department_description|default:"-" }}
+                        </td>
+
+                        <td>
+                            {% if department.is_active %}
+                                <span class="department-report-status active-status">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="department-report-status inactive-status">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ department.created_at|date:"d-m-Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="department-report-empty">
+                            <i class="fa-solid fa-building"></i>
+                            <p>No Department Records Found</p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

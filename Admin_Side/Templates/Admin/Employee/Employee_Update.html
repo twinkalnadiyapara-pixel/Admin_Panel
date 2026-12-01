@@ -1,0 +1,173 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Update Employee{% endblock %}
+{% block page_heading %}Update Employee{% endblock %}
+
+{% block content %}
+
+<div class="content-card">
+
+    <div class="card-heading">
+        <h3>Update Employee Information</h3>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Select Employee Email -->
+    <form method="GET" action="{% url 'employee_update' %}">
+
+        <div class="form-group">
+
+            <label>Select Employee Email</label>
+
+            <select name="email"
+                    onchange="this.form.submit()"
+                    required>
+
+                <option value="">Select Employee Email</option>
+
+                {% for item in Employee_Data %}
+
+                    <option value="{{ item.email }}"
+                        {% if selected_email == item.email %}
+                            selected
+                        {% endif %}>
+
+                        {{ item.email }} - {{ item.first_name }}
+                        {{ item.last_name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </form>
+
+    <!-- Employee Update Form -->
+    {% if employee %}
+
+        <form method="POST" action="{% url 'employee_update' %}">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="email"
+                   value="{{ employee.email }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name"
+                           value="{{ employee.first_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name"
+                           value="{{ employee.last_name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email"
+                           value="{{ employee.email }}"
+                           disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone"
+                           value="{{ employee.phone }}" maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select name="department" required>
+
+                        {% for department in Department_Data %}
+
+                            <option value="{{ department.id }}"
+                                {% if employee.department_id == department.id %}
+                                    selected
+                                {% endif %}>
+
+                                {{ department.department_code }} -
+                                {{ department.department_name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" name="designation"
+                           value="{{ employee.designation }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Joining Date</label>
+                    <input type="date" name="joining_date"
+                           value="{{ employee.joining_date|date:'Y-m-d' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Salary</label>
+                    <input type="number" name="salary"
+                           value="{{ employee.salary }}" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select name="is_active">
+
+                        <option value="True"
+                            {% if employee.is_active %}selected{% endif %}>
+                            Active
+                        </option>
+
+                        <option value="False"
+                            {% if not employee.is_active %}selected{% endif %}>
+                            Inactive
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{% url 'employee_display' %}"
+                   class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-pen"></i>
+                    Update Employee
+                </button>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

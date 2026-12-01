@@ -1,0 +1,131 @@
+
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h2>Welcome Back, Administrator!</h2>
+    <p>Here's what's happening in your Employee Management System.</p>
+</div>
+
+<div class="stats-grid">
+
+    <!-- Total Departments -->
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-building"></i>
+            </div>
+        </div>
+
+        <h3>{{ Department_Data|length }}</h3>
+        <p>Total Departments</p>
+    </div>
+
+    <!-- Total Employees -->
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+
+        <h3>{{ Employee_Data|length }}</h3>
+        <p>Total Employees</p>
+    </div>
+
+    <!-- Total Projects -->
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-folder"></i>
+            </div>
+        </div>
+
+        <h3>{{ Attendance_Data|length }}</h3>
+        <p>Total Attendance</p>
+    </div>
+
+</div>
+
+
+<!-- Recent Employees -->
+
+<div class="content-card">
+
+    <div class="card-heading">
+        <h3>Recent Employees</h3>
+
+        <a href="{% url 'employee_display' %}" class="btn btn-primary">
+            View All
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for employee in Employee_Data %}
+
+                <tr>
+                    <td>{{ employee.id }}</td>
+
+                    <td>
+                        {{ employee.first_name }}
+                        {{ employee.last_name }}
+                    </td>
+
+                    <td>{{ employee.email }}</td>
+
+                    <td>
+                        {{ employee.department.department_name }}
+                    </td>
+
+                    <td>
+                        {% if employee.is_active %}
+                            <span class="status status-active">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="status status-inactive">
+                                Inactive
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" style="text-align:center;">
+                        No employees found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

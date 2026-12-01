@@ -1,0 +1,86 @@
+{% extends 'Admin/Base_Admin.html' %}
+{% load static %}
+
+{% block title %}Insert Attendance{% endblock %}
+{% block page_heading %}Add Attendance{% endblock %}
+
+{% block content %}
+
+<div class="attendance-form-card">
+
+    <div class="attendance-form-heading">
+        <h2>Add Attendance</h2>
+        <p>Enter employee attendance information below.</p>
+    </div>
+
+    <form method="POST" action = "{% url 'attendance_insert' %}">
+        {% csrf_token %}
+
+        <div class="attendance-form-grid">
+
+            <div class="attendance-form-group">
+                <label>Employee</label>
+
+                <select name="employee" required>
+                    <option value="">Select Employee</option>
+
+                    {% for employee in Employee_Data %}
+                    <option value="{{ employee.id }}">
+                        {{ employee.first_name }} {{ employee.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="attendance-form-group">
+                <label>Attendance Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="attendance-form-group">
+                <label>Check In</label>
+                <input type="time" name="check_in" required>
+            </div>
+
+            <div class="attendance-form-group">
+                <label>Check Out</label>
+                <input type="time" name="check_out">
+            </div>
+
+            <div class="attendance-form-group">
+                <label>Attendance Status</label>
+
+                <select name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Leave">Leave</option>
+                </select>
+            </div>
+
+            <div class="attendance-form-group full-width">
+                <label>Notes</label>
+                <textarea name="notes" placeholder="Enter attendance notes"></textarea>
+            </div>
+
+        </div>
+
+        <div class="attendance-form-actions">
+
+            <button type="submit" class="attendance-save-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Attendance
+            </button>
+
+            <a href="{% url 'attendance_display' %}" class="attendance-cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Employee Report{% endblock %}
+{% block page_heading %}Employee Report{% endblock %}
+
+{% block content %}
+
+<div class="employee-report-page">
+
+    <!-- Report Header -->
+    <div class="employee-report-header">
+
+        <div>
+            <h2>Employee Report</h2>
+            <p>View and manage all employee information.</p>
+        </div>
+
+        <button type="button" class="report-print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
+            Print Report
+        </button>
+
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="employee-report-summary">
+
+        <div class="employee-summary-card">
+            <div class="summary-icon total-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <p>Total Employees</p>
+                <h3>{{ employee_data|length }}</h3>
+            </div>
+        </div>
+
+        <div class="employee-summary-card">
+            <div class="summary-icon active-icon">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+                <p>Active Employees</p>
+                <h3>{{ active_count }}</h3>
+            </div>
+        </div>
+
+        <div class="employee-summary-card">
+            <div class="summary-icon inactive-icon">
+                <i class="fa-solid fa-user-xmark"></i>
+            </div>
+            <div>
+                <p>Inactive Employees</p>
+                <h3>{{ inactive_count }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Employee Table -->
+    <div class="employee-report-table-card">
+
+        <div class="employee-report-table-heading">
+            <h3>Employee Details</h3>
+            <span>Total Records: {{ employee_report|length }}</span>
+        </div>
+
+        <div class="employee-report-table-wrapper">
+
+            <table class="employee-report-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Joining Date</th>
+                        <th>Salary</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for employee in employee_report %}
+
+                    <tr>
+                        <td>{{ employee.id }}</td>
+
+                        <td class="report-employee-name">
+                            {{ employee.first_name }}
+                            {{ employee.last_name }}
+                        </td>
+
+                        <td>{{ employee.email }}</td>
+
+                        <td>{{ employee.phone|default:"-" }}</td>
+
+                        <td>
+                            {{ employee.department.department_name }}
+                        </td>
+
+                        <td>{{ employee.designation|default:"-" }}</td>
+
+                        <td>{{ employee.joining_date|date:"d-m-Y" }}</td>
+
+                        <td>₹{{ employee.salary|default:"0" }}</td>
+
+                        <td>
+                            {% if employee.is_active %}
+                                <span class="employee-report-status active-status">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="employee-report-status inactive-status">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9" class="employee-report-empty">
+                            <i class="fa-solid fa-users"></i>
+                            <p>No employee records found.</p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

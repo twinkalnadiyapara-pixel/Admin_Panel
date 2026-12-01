@@ -1,0 +1,388 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EMS Admin{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'Admin/css/admin_style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <span>EMS Admin</span>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <!-- Dashboard -->
+            <a href="{% url 'admin' %}"
+               class="menu-item {% if request.resolver_match.url_name == 'admin' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            
+            <!-- Departments Dropdown -->
+            <div class="menu-dropdown" id="departmentMenu">
+
+                <button type="button"
+                        class="menu-item dropdown-toggle"
+                        id="departmentToggle">
+
+                    <i class="fa-solid fa-building"></i>
+                    <span>Departments</span>
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                </button>
+
+                <div class="submenu" id="departmentSubmenu">
+
+                    <a href="{% url 'department_insert' %}" class="submenu-item">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Insert Department</span>
+                    </a>
+
+                    <a href="{% url 'department_update' %}" class="submenu-item">
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Update Department</span>
+                    </a>
+
+                    <a href="{% url 'department_display' %}" class="submenu-item">
+                        <i class="fa-solid fa-list"></i>
+                        <span>Display Departments</span>
+                    </a>
+
+                    <a href="{% url 'department_delete' %}" class="submenu-item">
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Delete Department</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+              <!-- Employees Dropdown -->
+            <div class="menu-dropdown
+                {% if request.resolver_match.url_name in 'employee_display employee_insert employee_update employee_delete' %}
+                open
+                {% endif %}">
+
+                <button type="button" class="menu-item dropdown-toggle"
+                        id="employeeToggle">
+
+                    <i class="fa-solid fa-users"></i>
+                    <span>Employees</span>
+
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                </button>
+
+                <div class="submenu" id="employeeSubmenu">
+
+                     <a href="{% url 'employee_insert' %}"
+                       class="submenu-item {% if request.resolver_match.url_name == 'employee_insert' %}active{% endif %}">
+
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Insert Employee</span>
+
+                    </a>
+
+                    <a href="{% url 'employee_update' %}"
+                       class="submenu-item">
+
+                        <i class="fa-solid fa-pen"></i>
+                        <span>Update Employee</span>
+
+                    </a>
+
+                    <a href="{% url 'employee_display' %}"
+                       class="submenu-item {% if request.resolver_match.url_name == 'employee_display' %}active{% endif %}">
+
+                        <i class="fa-solid fa-list"></i>
+                        <span>Display Employees</span>
+
+                    </a>
+
+                    <a href="{% url 'employee_delete' %}"
+                       class="submenu-item">
+
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Delete Employee</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Attendance -->
+            <div class="menu-dropdown">
+
+                <button type="button" class="menu-item dropdown-toggle" id="attendanceToggle">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <span>Attendance</span>
+
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                </button>
+
+                <div class="submenu" id="attendanceSubmenu">
+
+                    <a href="{% url 'attendance_insert' %}" class="submenu-item">
+                        <i class="fa-solid fa-plus"></i>
+                       <span> Insert Attendance </span>
+                    </a>
+
+                    <a href="{% url 'attendance_update' %}" class="submenu-item">
+                        <i class="fa-solid fa-pen"></i>
+                        <span> Update Attendance </span>
+                    </a>
+
+                    <a href="{% url 'attendance_display' %}" class="submenu-item">
+                        <i class="fa-solid fa-list"></i>
+                        <span> Display Attendance </span>
+                    </a>
+
+                    <a href="{% url 'attendance_delete' %}" class="submenu-item">
+                        <i class="fa-solid fa-trash"></i>
+                        <span> Delete Attendance </span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Reports -->
+            <div class="menu-dropdown">
+
+                <button type="button" class="menu-item dropdown-toggle" id="reportsToggle">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Reports</span>
+
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                </button>
+
+                <div class="submenu" id="reportsSubmenu">
+
+                     <!-- Department Report -->
+                    <a href="{% url 'department_report' %}" class="submenu-item">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Department Report</span>
+                    </a>
+
+                    <!-- Employee Report -->
+                    <a href="{% url 'employee_report' %}" class="submenu-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employee Report</span>
+                    </a>
+
+                    <!-- Attendance Report -->
+                    <a href="{% url 'attendance_report' %}" class="submenu-item">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Attendance Report</span>
+                    </a>
+
+                </div>
+
+                {% if request.user.is_superadmin %}
+
+                        <!-- Super Admin Menu -->
+                        <div class="menu-dropdown">
+
+                            <button type="button" class="menu-item dropdown-toggle">
+
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>Sub Admin</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                            </button>
+
+                            <div class="submenu">
+
+                                <a href="{% url 'subadmin_insert' %}" class="submenu-item">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Add Sub Admin</span>
+                                </a>
+
+                                <a href="{% url 'subadmin_display' %}" class="submenu-item">
+                                    <i class="fa-solid fa-list"></i>
+                                    <span>Display Sub Admins</span>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        {% elif request.user.is_subadmin %}
+
+                            <!-- Sub Admin Menu -->
+                            <div class="menu-dropdown">
+
+                                <button type="button" class="menu-item dropdown-toggle">
+
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>Sub Users</span>
+                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+
+                                </button>
+
+                                <div class="submenu">
+
+                                    <a href="{% url 'subuser_insert' %}" class="submenu-item">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>Add Sub User</span>
+                                    </a>
+
+                                    <a href="{% url 'subuser_display' %}" class="submenu-item">
+                                        <i class="fa-solid fa-list"></i>
+                                        <span>Display Sub Users</span>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                </div>
+
+                        </nav>
+
+
+                        <!-- System -->
+                        <div class="menu-heading">SYSTEM</div>
+
+                        <nav class="sidebar-menu">
+
+                            <a href="#" class="menu-item">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+
+                            <a href="{% url 'login_page' %}" class="menu-item">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Logout</span>
+                            </a>
+
+                        </nav>
+
+
+                        <!-- Sidebar Footer -->
+                        <div class="sidebar-footer">
+
+                            <div class="admin-avatar">A</div>
+
+                            <div>
+                                <strong>Administrator</strong>
+                                <small>System Admin</small>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- Main Content -->
+                    <main class="main-content">
+
+                        <!-- Navbar -->
+                        <header class="topbar">
+
+                            <div class="topbar-left">
+
+                                <button class="toggle-btn" id="toggleSidebar">
+                                    <i class="fa-solid fa-bars"></i>
+                                </button>
+
+                                <div>
+                                    <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
+                                    <small>Employee Management System</small>
+                                </div>
+
+                            </div>
+
+                            <div class="topbar-right">
+
+                                <button class="notification-btn">
+                                    <i class="fa-regular fa-bell"></i>
+                                    <span></span>
+                                </button>
+
+                                <div class="profile">
+
+                                    <!-- User Avatar -->
+                                    <div class="profile-avatar">
+                                        {{ request.user.first_name|first|upper }}
+                                    </div>
+
+                                    <!-- Logged-in User Details -->
+                                    <div>
+                                        <strong>
+                                            {{ request.user.first_name }}
+                                            {{ request.user.last_name }}
+                                        </strong>
+
+                                        {% if request.user.is_superadmin %}
+                                            <small>Super Admin</small>
+
+                                        {% elif request.user.is_subadmin %}
+                                            <small>Sub Admin</small>
+
+                                        {% else %}
+                                            <small>User</small>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                          
+                        </header>
+
+
+                        <!-- Page Content -->
+                        <section class="page-content">
+
+                            {% block content %}
+                            {% endblock %}
+
+                        </section>
+
+
+                        <!-- Footer -->
+                        <footer class="footer">
+                            © 2026 Employee Management System. All Rights Reserved.
+                        </footer>
+
+                    </main>
+
+                </div>
+
+
+<script src="{% static 'Admin/js/admin_script.js' %}"></script>
+
+</body>
+</html>

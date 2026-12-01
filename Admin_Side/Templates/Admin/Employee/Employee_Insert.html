@@ -1,0 +1,97 @@
+
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Add Employee{% endblock %}
+{% block page_heading %}Add Employee{% endblock %}
+
+{% block content %}
+
+<div class="content-card">
+
+    <div class="card-heading">
+        <h3>Employee Information</h3>
+    </div>
+
+    <form method="POST" action = "{% url 'employee_insert' %}">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="">Select Department</option>
+
+                    {% for department in Department_Data %}
+                    <option value="{{ department.id }}">
+                        {{ department.department_code }} -
+                        {{ department.department_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label>Designation</label>
+                <input type="text" name="designation">
+            </div>
+
+            <div class="form-group">
+                <label>Joining Date</label>
+                <input type="date" name="joining_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Salary</label>
+                <input type="number" name="salary" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select name="is_active">
+                    <option value="True">Active</option>
+                    <option value="False">Inactive</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="#" class="btn btn-light">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Employee
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

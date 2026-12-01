@@ -1,0 +1,100 @@
+
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Department List{% endblock %}
+{% block page_heading %}Departments{% endblock %}
+
+{% block content %}
+
+<div class="table-card department-form-card">
+
+    <div class="page-header">
+        <div>
+            <h2>Department Management</h2>
+            <p>Manage your organization departments.</p>
+        </div>
+
+        <a href="{% url 'department_insert' %}" class="add-btn">
+            <i class="fa-solid fa-plus"></i> Add Department
+        </a>
+    </div>
+
+
+    <div class="table-card">
+
+        <h3>Department List</h3>
+
+        <div class="table-responsive">
+
+            <table class="employee-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Department Code</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for department in department_list %}
+
+                    <tr>
+                        <td>{{ department.id }}</td>
+
+                        <td>{{ department.department_name }}</td>
+
+                        <td>{{ department.department_code }}</td>
+
+                        <td>{{ department.department_description }}</td>
+
+                        <td>
+                            {% if department.is_active %}
+                                <span class="status-badge active">Active</span>
+                            {% else %}
+                                <span class="status-badge inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="{% url 'department_update' %}"
+                                class="action-btn edit-btn">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <a href="{% url 'department_delete' %}"
+                                class="action-btn delete-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No Departments Found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

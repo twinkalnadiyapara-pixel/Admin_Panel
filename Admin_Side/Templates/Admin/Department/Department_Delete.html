@@ -1,0 +1,186 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Delete Department{% endblock %}
+{% block page_heading %}Delete Department{% endblock %}
+
+{% block content %}
+
+<div class="table-card department-form-card">
+
+    <h3>Delete Department</h3>
+
+    <p>Are you sure you want to delete this department?</p>
+
+
+    <!-- Select Department Code -->
+
+    <form method="GET" action="{% url 'department_delete' %}">
+
+        <div class="form-group full-width">
+
+            <label>Select Department Code</label>
+
+            <select name="department_code"
+                    onchange="this.form.submit()"
+                    required>
+
+                <option value="">Select Department Code</option>
+
+                {% for item in Department_Data %}
+
+                <option value="{{ item.department_code }}"
+                    {% if department and department.department_code == item.department_code %}
+                        selected
+                    {% endif %}>
+
+                    {{ item.department_code }} - {{ item.department_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </form>
+
+
+    <!-- Selected Department Details -->
+
+    {% if department %}
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Department Name</label>
+
+            <input type="text"
+                   value="{{ department.department_name }}"
+                   readonly>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Department Code</label>
+
+            <input type="text"
+                   value="{{ department.department_code }}"
+                   readonly>
+
+        </div>
+
+
+        <div class="form-group full-width">
+
+            <label>Department Description</label>
+
+            <textarea readonly>{{ department.department_description }}</textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Department Status</label>
+
+            <input type="text"
+                   value="{% if department.is_active %}Active{% else %}Inactive{% endif %}"
+                   readonly
+                   class="{% if department.is_active %}active-input{% else %}inactive-input{% endif %}">
+
+        </div>
+
+    </div>
+
+
+    <!-- Warning Message -->
+
+    <div class="delete-warning">
+
+        <strong>Warning!</strong>
+
+        <p>
+            You can delete or change the status of this department.
+            Deleting a department is a permanent action.
+        </p>
+
+    </div>
+
+
+    <!-- Action Buttons -->
+
+    <div class="form-actions">
+
+        <!-- Cancel Button -->
+
+        <a href="{% url 'department_delete' %}" class="reset-btn">
+            Cancel
+        </a>
+
+
+        <!-- Delete Button -->
+
+        <form method="POST"
+              action="{% url 'department_delete' %}"
+              onsubmit="return confirm('Are you sure you want to delete this department?');">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="department_code"
+                   value="{{ department.department_code }}">
+
+            <button type="submit" class="delete-btn">
+                <i class="fa-solid fa-trash"></i>
+                Delete Department
+            </button>
+
+        </form>
+
+
+        <!-- Activate / Deactivate Button -->
+
+        <form method="POST"
+              action="{% url 'department_status' department.department_code %}">
+
+            {% csrf_token %}
+
+            {% if department.is_active %}
+
+                <button type="submit"
+                        name="is_active"
+                        value="False"
+                        class="deactivate-btn">
+
+                    <i class="fa-solid fa-ban"></i>
+                    Deactivate Department
+
+                </button>
+
+            {% else %}
+
+                <button type="submit"
+                        name="is_active"
+                        value="True"
+                        class="activate-btn">
+
+                    <i class="fa-solid fa-check"></i>
+                    Activate Department
+
+                </button>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

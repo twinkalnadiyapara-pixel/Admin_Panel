@@ -1,0 +1,111 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Display Sub Users{% endblock %}
+
+{% block page_heading %}Sub User Management{% endblock %}
+
+{% block content %}
+
+<div class="subuser-page">
+
+    <div class="subuser-page-header">
+
+        <div class="subuser-heading">
+            <div class="subuser-heading-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <h2>Sub User Management</h2>
+                <p>Manage all registered sub user accounts.</p>
+            </div>
+        </div>
+
+        <a href="{% url 'subuser_insert' %}" class="subuser-add-btn">
+            <i class="fa-solid fa-user-plus"></i>
+            Add Sub User
+        </a>
+
+    </div>
+
+    <div class="subuser-table-card">
+
+        <div class="subuser-table-header">
+            <div>
+                <h3>Sub User List</h3>
+                <p>All registered sub user details</p>
+            </div>
+
+            <div class="subuser-total">
+                <i class="fa-solid fa-users"></i>
+                Total: {{ subadmin_data|length }}
+            </div>
+        </div>
+
+        <div class="subuser-table-responsive">
+
+            <table class="subuser-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>FULL NAME</th>
+                        <th>USERNAME</th>
+                        <th>EMAIL</th>
+                        <th>JOINED DATE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in subadmin_data %}
+                    <tr>
+                        <td><span class="subuser-id">{{ item.id }}</span></td>
+
+                        <td>
+                            <div class="subuser-name">
+                                <div class="subuser-avatar">
+                                    {{ item.first_name|first|upper }}
+                                </div>
+                                <span>{{ item.first_name }} {{ item.last_name }}</span>
+                            </div>
+                        </td>
+
+                        <td>{{ item.username }}</td>
+
+                        <td>
+                            <span class="subuser-email">
+                                <i class="fa-regular fa-envelope"></i>
+                                {{ item.email }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.date_joined|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">
+                            <div class="subuser-empty">
+                                <div class="subuser-empty-icon">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+
+                                <h3>No Sub Users Found</h3>
+                                <p>No sub user accounts are available.</p>
+
+                                <a href="{% url 'subuser_insert' %}">
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add First Sub User
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

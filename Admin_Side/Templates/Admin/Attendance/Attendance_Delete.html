@@ -1,0 +1,150 @@
+{% extends 'Admin/Base_Admin.html' %}
+
+{% block title %}Delete Attendance{% endblock %}
+{% block page_heading %}Delete Attendance{% endblock %}
+
+{% block content %}
+
+<div class="attendance-page">
+
+    <div class="attendance-delete-card">
+
+        <div class="delete-icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+
+        <h2>Delete Attendance?</h2>
+
+        <p>Select employee to view attendance details.</p>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Employee Dropdown -->
+        <form method="GET" action="{% url 'attendance_delete' %}">
+
+            <div class="attendance-form-group">
+
+                <label>Select Employee</label>
+
+                <select name="employee"
+                        onchange="this.form.submit()"
+                        required>
+
+                    <option value="">Select Employee</option>
+
+                    {% for employee in Employee_Data %}
+
+                        <option value="{{ employee.id }}"
+                            {% if selected_employee == employee.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ employee.first_name }}
+                            {{ employee.last_name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </form>
+
+        <!-- Attendance Details -->
+        {% if attendance %}
+
+            <div class="attendance-delete-details">
+
+                <div>
+                    <span>Employee</span>
+                    <strong>
+                        {{ attendance.employee.first_name }}
+                        {{ attendance.employee.last_name }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong>
+                        {{ attendance.date|date:"d-m-Y" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Check In</span>
+                    <strong>
+                        {{ attendance.check_in|time:"h:i A" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Check Out</span>
+                    <strong>
+                        {{ attendance.check_out|time:"h:i A" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong>{{ attendance.status }}</strong>
+                </div>
+
+                <div>
+                    <span>Notes</span>
+                    <strong>{{ attendance.notes|default:"-" }}</strong>
+                </div>
+
+            </div>
+
+            <!-- Delete Form -->
+            <form method="POST"
+                  action="{% url 'attendance_delete' %}"
+                  onsubmit="return confirm('Are you sure you want to delete this attendance record?');">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="attendance_id"
+                       value="{{ attendance.id }}">
+
+                <div class="attendance-form-actions delete-actions">
+
+                    <button type="submit"
+                            class="attendance-confirm-delete">
+
+                        <i class="fa-solid fa-trash"></i>
+                        Yes, Delete
+
+                    </button>
+
+                    <a href="{% url 'attendance_display' %}"
+                       class="attendance-cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        {% elif selected_employee %}
+
+            <p>No attendance record found for this employee.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
